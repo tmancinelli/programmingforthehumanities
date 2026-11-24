@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Funzioni in Python</title>
+  <title>Lezione 05 - Ripasso cicli e condizioni + Funzioni in Python</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reset.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/theme/night.css">
@@ -167,6 +167,31 @@
       font-family: monospace;
       pointer-events: none;
     }
+
+  /* Ripasso attivo: aggiunte dedicate a cicli e condizioni */
+  .reveal section.review-slide h2 { font-size:1.38em; line-height:1.12; }
+  .reveal .review-overline { font-size:.52em; letter-spacing:.17em; text-transform:uppercase; color:#8bd5ff; font-weight:700; }
+  .reveal .review-lead { font-size:.78em; color:#c2c9d3; line-height:1.48; max-width:940px; margin:14px auto 20px; }
+  .reveal .review-card { background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.13); border-radius:10px; padding:20px 24px; text-align:left; }
+  .reveal .review-card h3 { font-size:.96em; margin:0 0 10px; }
+  .reveal .review-card p { font-size:.74em; margin:7px 0; line-height:1.36; }
+  .reveal .review-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; align-items:stretch; }
+  .reveal .review-strip { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
+  .reveal .review-chip { background:#192735; color:#afdcff; padding:7px 12px; border-radius:20px; font-size:.51em; border:1px solid #355774; }
+  .reveal .review-instruction { background:rgba(245,166,35,.08); border-left:5px solid #f5a623; padding:12px 20px; text-align:left; font-size:.73em; line-height:1.3; margin:12px 0 14px; }
+  .reveal .review-tip { font-size:.6em; color:#acd3af; line-height:1.3; margin:8px 0; }
+  .reveal .review-muted { font-size:.58em; color:#a6a6b5; }
+  .reveal .review-output { background:#101b19; color:#aeedc4; border:1px solid #2d6049; border-radius:8px; padding:12px 18px; font-family:monospace; font-size:.65em; text-align:left; white-space:pre-wrap; }
+  .reveal .review-steps { display:flex; gap:12px; justify-content:space-between; margin-top:20px; }
+  .reveal .review-step { flex:1; padding:13px 8px; background:#16283a; border:1px solid #294d6b; border-radius:8px; font-size:.61em; }
+  .reveal .review-accent { color:#42affa; }
+  .reveal .review-table { border-collapse:collapse; width:96%; margin:10px auto; font-size:.69em; }
+  .reveal .review-table th, .reveal .review-table td { border:1px solid #354b5c; padding:9px 14px; text-align:left; }
+  .reveal .review-table th { background:#16324c; }
+  .reveal .review-section { background:linear-gradient(120deg,#10283f,#102019); padding:26px 36px; border-radius:14px; border:1px solid #335971; }
+  .reveal .review-section h2 { margin:0 0 18px; }
+  .reveal .review-card code, .reveal .review-instruction code { color:#e5cf79; }
+  @media(max-width:700px) { .reveal .review-grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -178,7 +203,8 @@
   <h1>Funzioni in Python</h1>
   <p style="color:#888; margin-top:8px">Corso base</p>
   <br>
-  <p style="font-size:0.75em; color:#aaa">Andrea Marchesini</p>
+  <p style="font-size:0.75em; color:#aaa">Tiziana Mancinelli</p>
+  <p style="font-size:0.46em; color:#888">(sulla base delle slide di Andrea Marchesini)</p>
   <p style="font-size:0.6em; color:#666">Università degli Studi di Roma Tor Vergata</p>
 </section>
 
@@ -192,6 +218,396 @@
     <li>Return</li>
   </ul>
 </section>
+
+
+
+<!-- RIPASSO ATTIVO AGGIUNTO: CICLI E CONDIZIONI -->
+<section class="review-slide">
+<p class="review-overline">Laboratorio · Lezione 05</p>
+
+<h2>Prima delle funzioni: ripasso attivo</h2>
+
+<div class="review-section">
+<p class="review-lead">Prima di scrivere le nostre funzioni, alleniamoci a <strong>ripetere operazioni</strong> e a <strong>prendere decisioni</strong> con Python.</p>
+<div class="review-steps"><div class="review-step">1 · Capire il codice</div><div class="review-step">2 · Modificarlo</div><div class="review-step">3 · Verificare l’output</div></div>
+</div>
+<div class="review-strip"><span class="review-chip">6 esercizi brevi</span><span class="review-chip">1 laboratorio guidato</span><span class="review-chip">Soluzioni separate</span></div>
+
+<p class="review-muted">⏱ 30–40 minuti, modulabili</p>
+</section>
+<section class="review-slide">
+<p class="review-overline">Ripasso · concetti base</p>
+
+<h2>Due domande diverse</h2>
+
+<div class="review-grid">
+<div class="review-card"><h3>🔁 Un ciclo <code>for</code></h3><p><strong>Quante volte?</strong> Ripete un blocco di istruzioni per ciascun elemento di una sequenza.</p></div><div class="review-card"><h3>🔀 Una condizione <code>if</code></h3><p><strong>In quale caso?</strong> Esegue un blocco di istruzioni solo quando una condizione è vera.</p></div>
+</div>
+<p class="review-lead">Insieme: <code>for</code> scorre gli elementi, <code>if</code> decide quali elaborare.</p>
+
+
+</section>
+<section class="review-slide">
+<p class="review-overline">Spiegazione 01</p>
+
+<h2>Il ciclo <code>for</code>: un elemento alla volta</h2>
+
+<p class="review-lead">Una lista contiene più elementi. Il ciclo li visita uno dopo l’altro, senza scrivere tre istruzioni <code>print()</code>.</p>
+<pre ><code class="language-python" data-trim>personaggi = [&quot;Victor&quot;, &quot;Walton&quot;, &quot;Elizabeth&quot;]
+
+for nome in personaggi:
+    print(&quot;Personaggio:&quot;, nome)</code></pre>
+<p class="review-tip">Osserva: dopo <code>for</code> ci sono <strong>una variabile</strong>, <code>in</code>, <strong>una sequenza</strong> e <code>:</code>. La riga rientrata è il corpo del ciclo.</p>
+
+
+</section>
+<section class="review-slide">
+<p class="review-overline">Spiegazione 02</p>
+
+<h2>Che cosa accade a ogni iterazione?</h2>
+
+<p class="review-lead">A ogni passaggio, <code>nome</code> assume il valore dell’elemento successivo.</p>
+<table class="review-table"><thead><tr><th>Passaggio</th><th>Valore di <code>nome</code></th><th>Output</th></tr></thead><tbody><tr><td>1°</td><td>"Victor"</td><td>Personaggio: Victor</td></tr><tr><td>2°</td><td>"Walton"</td><td>Personaggio: Walton</td></tr><tr><td>3°</td><td>"Elizabeth"</td><td>Personaggio: Elizabeth</td></tr></tbody></table>
+<p class="review-tip">Domanda per la classe: che cosa succede se aggiungiamo un quarto nome alla lista?</p>
+
+
+</section>
+<section class="review-slide" data-background-color="#162114">
+
+<div class="tag tag-esercizio">ESERCIZIO</div>
+<h2>Esercizio 1 · Prevedi prima di eseguire</h2>
+<div class="review-instruction">Senza premere <strong>▶ Esegui</strong>, scrivi quali numeri verranno stampati. Poi verifica.</div><pre ><code class="language-python" data-trim>for i in range(1, 5):
+    print(i)</code></pre><p class="review-tip">Indizio: il secondo numero di <code>range(inizio, fine)</code> è <strong>escluso</strong>.</p>
+<p class="review-muted">⏱ 2 minuti</p>
+</section>
+<section class="review-slide" data-background-color="#111a31">
+
+<div class="tag tag-soluzione">SOLUZIONE</div>
+<h2>Soluzione 1 · Come funziona <code>range()</code></h2>
+<pre ><code class="language-python" data-trim>for i in range(1, 5):
+    print(i)</code></pre><div class="review-output">1
+2
+3
+4</div><p class="review-tip"><code>range(1, 5)</code> genera 1, 2, 3, 4. Non genera 5. Prova a cambiare la fine in 6.</p>
+
+</section>
+<section class="review-slide" data-background-color="#162114">
+
+<div class="tag tag-esercizio">ESERCIZIO</div>
+<h2>Esercizio 2 · Completa il ciclo</h2>
+<div class="review-instruction">Fai stampare ogni autore in maiuscolo, usando un unico <code>for</code>. Nel codice sostituisci <code>print("Da completare")</code> con l’istruzione corretta.</div><pre ><code class="language-python" data-trim>autori = [&quot;Shelley&quot;, &quot;Dante&quot;, &quot;Leopardi&quot;]
+
+for autore in autori:
+    # TODO: stampa l&#x27;autore in maiuscolo
+    print(&quot;Da completare&quot;)</code></pre><p class="review-tip">Ricorda: il metodo <code>.upper()</code> restituisce una stringa in maiuscolo.</p>
+<p class="review-muted">⏱ 3 minuti</p>
+</section>
+<section class="review-slide" data-background-color="#111a31">
+
+<div class="tag tag-soluzione">SOLUZIONE</div>
+<h2>Soluzione 2 · Il corpo del ciclo</h2>
+<pre ><code class="language-python" data-trim>autori = [&quot;Shelley&quot;, &quot;Dante&quot;, &quot;Leopardi&quot;]
+
+for autore in autori:
+    print(autore.upper())</code></pre><div class="review-output">SHELLEY
+DANTE
+LEOPARDI</div><p class="review-tip">Il metodo viene applicato a ogni elemento, non alla lista intera. <code>autore</code> cambia valore a ogni passaggio.</p>
+
+</section>
+<section class="review-slide">
+<p class="review-overline">Spiegazione 03</p>
+
+<h2>La condizione <code>if</code>: scegliere un percorso</h2>
+
+<div class="review-grid"><div class="review-card"><h3><code>if</code></h3><p>Se la condizione è <strong>vera</strong>, esegui il blocco.</p></div><div class="review-card"><h3><code>else</code> e <code>elif</code></h3><p><code>else</code> gestisce gli altri casi; <code>elif</code> controlla un’altra condizione.</p></div></div>
+<pre ><code class="language-python" data-trim>lunghezza = 8
+if lunghezza &gt; 6:
+    print(&quot;Parola lunga&quot;)
+else:
+    print(&quot;Parola breve&quot;)</code></pre><p class="review-tip"><strong>Attenzione:</strong> <code>==</code> confronta; <code>=</code> assegna un valore. La condizione produce <code>True</code> o <code>False</code>.</p>
+
+</section>
+<section class="review-slide">
+<p class="review-overline">Spiegazione 04</p>
+
+<h2>La forma completa: <code>if / elif / else</code></h2>
+<p class="review-lead">Per distinguere più di due possibilità, controlliamo le condizioni in ordine.</p><pre ><code class="language-python" data-trim>numero = -2
+if numero &gt; 0:
+    print(&quot;Positivo&quot;)
+elif numero &lt; 0:
+    print(&quot;Negativo&quot;)
+else:
+    print(&quot;Zero&quot;)</code></pre><p class="review-tip">Predizione: quale messaggio appare con <code>numero = 0</code>? E con <code>numero = 12</code>?</p>
+
+</section>
+<section class="review-slide" data-background-color="#162114">
+
+<div class="tag tag-esercizio">ESERCIZIO</div>
+<h2>Esercizio 3 · Seleziona i numeri</h2>
+<div class="review-instruction">Scrivi una condizione per stampare <strong>soltanto</strong> i numeri maggiori o uguali a 10. Cambia la condizione errata nel codice.</div><pre ><code class="language-python" data-trim>numeri = [3, 8, 11, 2, 14]
+
+for numero in numeri:
+    if numero &gt; 100:  # TODO: cambia la condizione
+        print(numero)</code></pre><p class="review-tip">Quale operatore ci serve? <code>&gt;</code>, <code>&lt;</code>, <code>==</code> oppure <code>&gt;=</code>?</p>
+<p class="review-muted">⏱ 3 minuti</p>
+</section>
+<section class="review-slide" data-background-color="#111a31">
+
+<div class="tag tag-soluzione">SOLUZIONE</div>
+<h2>Soluzione 3 · Un ciclo, una decisione</h2>
+<pre ><code class="language-python" data-trim>numeri = [3, 8, 11, 2, 14]
+
+for numero in numeri:
+    if numero &gt;= 10:
+        print(numero)</code></pre><div class="review-output">11
+14</div><p class="review-tip">La condizione viene verificata <strong>cinque volte</strong>, una per ogni numero. <code>print()</code> si esegue solo due volte.</p>
+
+</section>
+<section class="review-slide">
+<p class="review-overline">Spiegazione 05</p>
+
+<h2>Combinare <code>for</code>, <code>if</code> e <code>len()</code></h2>
+
+<p class="review-lead">Un testo può diventare una lista di parole grazie a <code>split()</code>. Poi possiamo controllare la lunghezza di ciascuna parola.</p>
+<pre ><code class="language-python" data-trim>testo = &quot;Victor osserva la creatura&quot;
+parole = testo.split()
+
+for parola in parole:
+    if len(parola) &gt; 6:
+        print(parola)</code></pre><p class="review-tip">Qui <code>len(parola)</code> conta i caratteri della singola parola; <code>len(parole)</code> conterebbe gli elementi della lista.</p>
+
+</section>
+<section class="review-slide" data-background-color="#162114">
+
+<div class="tag tag-esercizio">ESERCIZIO</div>
+<h2>Esercizio 4 · Cerca le parole lunghe</h2>
+<div class="review-instruction">Stampa soltanto le parole che hanno <strong>più di 6 caratteri</strong>. Completa il confronto modificando il numero nella condizione.</div><pre ><code class="language-python" data-trim>testo = &quot;Victor Frankenstein osserva il laboratorio&quot;
+parole = testo.split()
+
+for parola in parole:
+    if len(parola) &gt; 100:  # TODO: cambia 100
+        print(parola)</code></pre><p class="review-tip">Prima prova a prevedere le parole che compariranno. Ricorda: <code>len()</code> restituisce un intero.</p>
+<p class="review-muted">⏱ 3 minuti</p>
+</section>
+<section class="review-slide" data-background-color="#111a31">
+
+<div class="tag tag-soluzione">SOLUZIONE</div>
+<h2>Soluzione 4 · Filtrare una lista</h2>
+<pre ><code class="language-python" data-trim>testo = &quot;Victor Frankenstein osserva il laboratorio&quot;
+parole = testo.split()
+
+for parola in parole:
+    if len(parola) &gt; 6:
+        print(parola)</code></pre><div class="review-output">Frankenstein
+osserva
+laboratorio</div><p class="review-tip">Il ciclo visita <strong>tutte</strong> le parole; l’<code>if</code> ne seleziona soltanto alcune.</p>
+
+</section>
+<section class="review-slide">
+<p class="review-overline">Spiegazione 06</p>
+
+<h2>Contare: una variabile che si aggiorna</h2>
+
+<p class="review-lead">Per contare quante volte succede qualcosa, inizializziamo un contatore a zero e lo aumentiamo quando la condizione è vera.</p>
+<pre ><code class="language-python" data-trim>parole = [&quot;victor&quot;, &quot;walton&quot;, &quot;victor&quot;]
+conteggio = 0
+
+for parola in parole:
+    if parola == &quot;victor&quot;:
+        conteggio += 1
+
+print(conteggio)</code></pre><p class="review-tip"><code>conteggio += 1</code> equivale a <code>conteggio = conteggio + 1</code>. <strong>Il contatore nasce prima del ciclo.</strong></p>
+
+</section>
+<section class="review-slide" data-background-color="#162114">
+
+<div class="tag tag-esercizio">ESERCIZIO</div>
+<h2>Esercizio 5 · Quante volte compare «Victor»?</h2>
+<div class="review-instruction">Conta le occorrenze esatte della parola <code>victor</code>, anche se nel testo ha la maiuscola. Modifica la condizione nel codice e completa l’incremento.</div><pre data-size="small"><code class="language-python" data-trim>testo = &quot;Victor incontra Walton e Victor cerca Victor&quot;
+parole = testo.lower().split()
+conteggio = 0
+
+for parola in parole:
+    if parola == &quot;walton&quot;:  # TODO: quale parola?
+        conteggio += 0    # TODO: quanto aggiungere?
+
+print(&quot;Occorrenze:&quot;, conteggio)</code></pre><p class="review-tip">Perché usiamo <code>lower()</code> prima di <code>split()</code>?</p>
+<p class="review-muted">⏱ 4 minuti</p>
+</section>
+<section class="review-slide" data-background-color="#111a31">
+
+<div class="tag tag-soluzione">SOLUZIONE</div>
+<h2>Soluzione 5 · Conteggio delle occorrenze</h2>
+<pre data-size="small"><code class="language-python" data-trim>testo = &quot;Victor incontra Walton e Victor cerca Victor&quot;
+parole = testo.lower().split()
+conteggio = 0
+
+for parola in parole:
+    if parola == &quot;victor&quot;:
+        conteggio += 1
+
+print(&quot;Occorrenze:&quot;, conteggio)</code></pre><div class="review-output">Occorrenze: 3</div><p class="review-tip">Usiamo <code>==</code> su ogni elemento della lista per cercare la <strong>parola intera</strong>, non una parte di un’altra parola.</p>
+
+</section>
+<section class="review-slide">
+<p class="review-overline">Spiegazione 07</p>
+
+<h2>L’operatore <code>in</code>: appartenenza</h2>
+
+<div class="review-grid"><div class="review-card"><h3>In una lista</h3><p><code>"gentile" in parole</code> verifica se esiste un elemento uguale a <code>"gentile"</code>.</p></div><div class="review-card"><h3>In una stringa</h3><p><code>"gentile" in recensione</code> cerca una <strong>sottostringa</strong>, anche dentro una parola più lunga.</p></div></div>
+<pre ><code class="language-python" data-trim>recensione = &quot;Personale gentile e disponibile&quot;
+parole = recensione.lower().split()
+
+if &quot;gentile&quot; in parole:
+    print(&quot;Indizio positivo trovato&quot;)</code></pre><p class="review-tip">Nella prossima attività useremo <code>if</code>, <code>elif</code> ed <code>else</code> per classificare frasi molto semplici.</p>
+
+</section>
+<section class="review-slide" data-background-color="#162114">
+
+<div class="tag tag-esercizio">ESERCIZIO</div>
+<h2>Esercizio 6 · Classificare una recensione</h2>
+<div class="review-instruction">Per ogni recensione, stampa <strong>positiva</strong> se contiene “gentile”, <strong>negativa</strong> se contiene “scortese”, altrimenti <strong>da valutare</strong>. Completa i tre rami.</div><pre data-size="small"><code class="language-python" data-trim>recensioni = [&quot;personale gentile&quot;, &quot;camera ampia&quot;,
+              &quot;personale scortese&quot;]
+
+for recensione in recensioni:
+    if &quot;gentile&quot; in recensione:
+        print(&quot;positiva&quot;)
+    elif &quot;scortese&quot; in recensione:
+        print(&quot;da completare&quot;)  # TODO
+    else:
+        print(&quot;da completare&quot;)  # TODO</code></pre><p class="review-tip">Ragiona: <code>elif</code> viene valutato solo se l’<code>if</code> precedente è falso.</p>
+<p class="review-muted">⏱ 4 minuti</p>
+</section>
+<section class="review-slide" data-background-color="#111a31">
+
+<div class="tag tag-soluzione">SOLUZIONE</div>
+<h2>Soluzione 6 · <code>if / elif / else</code></h2>
+<pre data-size="small"><code class="language-python" data-trim>recensioni = [&quot;personale gentile&quot;, &quot;camera ampia&quot;,
+              &quot;personale scortese&quot;]
+
+for recensione in recensioni:
+    if &quot;gentile&quot; in recensione:
+        print(&quot;positiva&quot;)
+    elif &quot;scortese&quot; in recensione:
+        print(&quot;negativa&quot;)
+    else:
+        print(&quot;da valutare&quot;)</code></pre><div class="review-output">positiva
+da valutare
+negativa</div><p class="review-tip">È solo una classificazione didattica basata su parole chiave: una recensione reale può contenere giudizi contrastanti o negazioni.</p>
+
+</section>
+<section class="review-slide">
+<p class="review-overline">Esercizio guidato · 8–10 min</p>
+
+<h2>Mini laboratorio · Analizzare più recensioni</h2>
+
+<div class="review-section"><p class="review-lead">Sfida guidata: scorrere una lista di brevi recensioni e contare quante <strong>parole-indizio positive</strong> e <strong>negative</strong> compaiono.</p>
+<div class="review-steps"><div class="review-step">① Leggere le recensioni</div><div class="review-step">② Individuare parole</div><div class="review-step">③ Contare le occorrenze</div></div></div>
+<p class="review-muted">Dataset inventato per l’esercizio: non è un’analisi reale del sentiment.</p>
+
+
+</section>
+<section class="review-slide">
+<p class="review-overline">Guidato · 1/3</p>
+
+<h2>Guidato · Passo 1: scorriamo le frasi</h2>
+
+<div class="review-instruction">Esegui il codice. Poi prova a sostituire <code>print(recensione)</code> con <code>print(recensione.split())</code>: che cosa cambia?</div><pre ><code class="language-python" data-trim>recensioni = [
+    &quot;personale gentile&quot;,
+    &quot;camera sporca&quot;,
+    &quot;personale disponibile&quot;,
+    &quot;camera rumorosa&quot;
+]
+
+for recensione in recensioni:
+    print(recensione)</code></pre><p class="review-tip">Il primo ciclo serve a prendere una recensione per volta. <code>split()</code> serve per ottenere le parole di ogni recensione.</p>
+
+</section>
+<section class="review-slide">
+<p class="review-overline">Guidato · 2/3</p>
+
+<h2>Guidato · Passo 2: due cicli annidati</h2>
+
+<div class="review-instruction">Ora un ciclo scorre le recensioni e un altro scorre <strong>le parole dentro ogni recensione</strong>. Esegui e osserva l’output.</div><pre ><code class="language-python" data-trim>recensioni = [&quot;personale gentile&quot;, &quot;camera sporca&quot;]
+
+for recensione in recensioni:
+    parole = recensione.split()
+    for parola in parole:
+        print(&quot;Parola:&quot;, parola)</code></pre><p class="review-tip">Il secondo <code>for</code> è <strong>indentato</strong> perché si trova dentro il primo. Conta quanti giri compie in totale.</p>
+
+</section>
+<section class="review-slide">
+<p class="review-overline">Guidato · 3/3</p>
+
+<h2>Guidato · Passo 3: aggiungiamo i contatori</h2>
+
+<div class="review-instruction">Scomponiamo il problema: confrontiamo ogni parola con due piccole liste di indicatori. Alla fine, stampiamo i due conteggi.</div><pre data-size="small"><code class="language-python" data-trim>recensioni = [&quot;personale gentile&quot;, &quot;camera sporca&quot;,
+              &quot;personale disponibile&quot;, &quot;camera rumorosa&quot;]
+positive = [&quot;gentile&quot;, &quot;disponibile&quot;]
+negative = [&quot;sporca&quot;, &quot;rumorosa&quot;]
+conta_pos = 0
+conta_neg = 0
+
+for recensione in recensioni:
+    for parola in recensione.lower().split():
+        if parola in positive:
+            conta_pos += 1
+        elif parola in negative:
+            conta_neg += 1
+
+print(&quot;Indicatori positivi:&quot;, conta_pos)
+print(&quot;Indicatori negativi:&quot;, conta_neg)</code></pre><p class="review-tip">Risultato atteso: <strong>2</strong> e <strong>2</strong>. Stiamo contando <em>parole-indizio</em>, non assegnando un sentimento complessivo a ogni frase.</p>
+
+</section>
+<section class="review-slide" data-background-color="#162114">
+
+<div class="tag tag-esercizio">ESERCIZIO</div>
+<h2>Trova il bug · Dove nasce il conteggio?</h2>
+
+<div class="review-instruction">Il programma qui sotto stampa un risultato sbagliato. Senza cambiare la lista, sposta o modifica una riga per ottenere <strong>3</strong>.</div><pre ><code class="language-python" data-trim>parole = [&quot;victor&quot;, &quot;victor&quot;, &quot;walton&quot;, &quot;victor&quot;]
+
+for parola in parole:
+    conteggio = 0  # ERRORE: dove va questa riga?
+    if parola == &quot;victor&quot;:
+        conteggio += 1
+
+print(conteggio)</code></pre><p class="review-tip">Domanda: il valore accumulato viene conservato tra un’iterazione e la successiva?</p>
+<p class="review-muted">⏱ 2 minuti</p>
+</section>
+<section class="review-slide" data-background-color="#111a31">
+
+<div class="tag tag-soluzione">SOLUZIONE</div>
+<h2>Soluzione · Il contatore va inizializzato prima</h2>
+<pre ><code class="language-python" data-trim>parole = [&quot;victor&quot;, &quot;victor&quot;, &quot;walton&quot;, &quot;victor&quot;]
+conteggio = 0
+
+for parola in parole:
+    if parola == &quot;victor&quot;:
+        conteggio += 1
+
+print(conteggio)</code></pre><div class="review-output">3</div><p class="review-tip">Dentro al ciclo aggiorniamo una variabile <strong>esistente</strong>; non la riportiamo a zero a ogni passaggio.</p>
+
+</section>
+<section class="review-slide">
+<p class="review-overline">Transizione · Inizio Lezione 05</p>
+
+<h2>Dal ripasso alle funzioni</h2>
+
+<p class="review-lead">Abbiamo ripetuto la stessa logica più volte. Come possiamo riutilizzarla su testi diversi, senza copiare e incollare tutto il codice?</p>
+<pre ><code class="language-python" data-trim>def conta_victor(testo):
+    conteggio = 0
+    for parola in testo.lower().split():
+        if parola == &quot;victor&quot;:
+            conteggio += 1
+    return conteggio
+
+print(conta_victor(&quot;Victor incontra Victor&quot;))</code></pre>
+<div class="review-strip"><span class="review-chip"><code>for</code> ripete</span><span class="review-chip"><code>if</code> seleziona</span><span class="review-chip"><code>def</code> riutilizza</span></div>
+<p class="review-tip">Non è necessario spiegare subito <code>def</code> e <code>return</code>: questa slide introduce il prossimo argomento della presentazione.</p>
+
+
+</section>
+<!-- FINE RIPASSO ATTIVO -->
 
 <!-- ── PROBLEMA: codice ripetuto ── -->
 <section>
